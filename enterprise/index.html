@@ -145,7 +145,54 @@
       .contract-meta{justify-content:flex-start;}
       table.rates th:nth-child(2), table.rates td:nth-child(2){display:none;} /* hide UoM on phones */
     }
-    @media print{ .topbar .tb-search, .cat-card .go{display:none;} }
+    @media print{ .topbar .tb-search, .cat-card .go, .auth-area{display:none;} }
+
+    /* ---------- Auth chip + edit toggle ---------- */
+    .auth-area{display:flex; align-items:center; gap:10px; white-space:nowrap;}
+    .who{font-size:12px; color:var(--gray-500); text-align:right; line-height:1.2;}
+    .who b{color:var(--navy-900); display:block; font-size:12.5px;}
+    .btn{display:inline-flex; align-items:center; gap:6px; border:1px solid transparent; border-radius:9px; padding:8px 13px; font-size:12.5px; font-weight:600; transition:filter .12s;}
+    .btn:hover{filter:brightness(.97);} .btn-sm{padding:6px 10px; font-size:12px;}
+    .btn-primary{background:var(--navy); color:#fff;} .btn-teal{background:var(--teal); color:#fff;}
+    .btn-outline{background:#fff; border-color:var(--gray-300); color:var(--gray-700);}
+    .btn-danger{background:#fff; border-color:#e7b7b2; color:var(--red);}
+    .admin-ribbon{background:rgba(28,122,140,.08); border:1px solid rgba(28,122,140,.18); color:var(--teal-700);
+      border-radius:10px; padding:9px 14px; font-size:12.5px; font-weight:600; margin-bottom:16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+    .edit-btn{margin-left:auto;}
+
+    /* ---------- Login gate ---------- */
+    .gate{position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:24px;
+      background:linear-gradient(135deg,var(--navy) 0%, var(--navy-900) 60%, #0b1a2e 100%);}
+    .gate-card{width:100%; max-width:400px; background:#fff; border-radius:16px; box-shadow:0 20px 60px rgba(8,18,35,.5); padding:28px;}
+    .gate-card .g-brand{display:flex; align-items:center; gap:12px; margin-bottom:20px;}
+    .gate-card .g-logo{width:44px; height:44px; border-radius:11px; display:grid; place-items:center; font-size:22px; background:linear-gradient(135deg,var(--teal),var(--sage));}
+    .gate-card h2{margin:0; font-size:17px; color:var(--navy-900);}
+    .gate-card .g-sub{font-size:12.5px; color:var(--gray-500);}
+    .gate-card label{display:block; font-size:12.5px; font-weight:600; color:var(--gray-700); margin:12px 0 5px;}
+    .gate-card input{width:100%; padding:11px 12px; border:1px solid var(--gray-200); border-radius:9px; font-size:14px;}
+    .gate-card input:focus{outline:none; border-color:var(--teal); box-shadow:var(--ring);}
+    .gate-msg{font-size:12.5px; min-height:18px; margin:10px 0 4px; color:var(--gray-500);}
+    .gate-msg.err{color:var(--red);}
+    .gate-foot{text-align:center; font-size:11.5px; color:var(--gray-400); margin-top:14px;}
+
+    /* ---------- Modal (admin editor) ---------- */
+    .modal-ov{position:fixed; inset:0; z-index:90; background:rgba(15,23,42,.55); display:flex; align-items:flex-start; justify-content:center; padding:36px 16px; overflow-y:auto;}
+    .modal{background:#fff; border-radius:14px; width:100%; max-width:760px; box-shadow:0 24px 60px rgba(0,0,0,.3);}
+    .modal-h{display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--gray-200);}
+    .modal-h h3{margin:0; font-size:16px; color:var(--navy-900);}
+    .modal-x{background:none; border:none; font-size:16px; cursor:pointer; color:var(--gray-500);}
+    .modal-b{padding:18px 20px;}
+    .modal-f{display:flex; justify-content:space-between; gap:10px; padding:14px 20px; border-top:1px solid var(--gray-200);}
+    .fld{margin-bottom:12px;} .fld label{display:block; font-size:12px; font-weight:600; color:var(--gray-700); margin-bottom:5px;}
+    .fld input,.fld select{width:100%; padding:9px 11px; border:1px solid var(--gray-200); border-radius:8px; font-size:13px;}
+    .fld input:focus,.fld select:focus{outline:none; border-color:var(--teal); box-shadow:var(--ring);}
+    .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px;} .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;}
+    @media (max-width:560px){.grid2,.grid3{grid-template-columns:1fr;}}
+    .rate-edit{display:grid; grid-template-columns:2.4fr 1fr .9fr .9fr auto; gap:8px; align-items:center; margin-bottom:7px;}
+    .rate-edit input{padding:7px 9px; font-size:12.5px; border:1px solid var(--gray-200); border-radius:7px; width:100%;}
+    .rate-edit .rm{background:none; border:none; color:var(--red); cursor:pointer; font-size:15px;}
+    .rate-head{display:grid; grid-template-columns:2.4fr 1fr .9fr .9fr auto; gap:8px; font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--gray-500); font-weight:700; margin:6px 0;}
+    @media (max-width:560px){.rate-edit,.rate-head{grid-template-columns:1fr 1fr;}}
   </style>
 </head>
 <body>
@@ -162,10 +209,15 @@
       <input type="search" id="search" placeholder="Search a product, service, or vendor…" aria-label="Search contracts">
     </div>
     <div class="tb-asof" id="asof"></div>
+    <div class="auth-area" id="authArea"></div>
   </header>
 
+  <div id="gate"></div>
   <main class="wrap" id="view" aria-live="polite"></main>
+  <div id="modalRoot"></div>
 
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="catalog.js"></script>
   <script src="app.js"></script>
 </body>
